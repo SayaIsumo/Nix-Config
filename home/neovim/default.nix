@@ -2,6 +2,40 @@
 
 let
   concatFiles = files: pkgs.lib.strings.concatMapStringsSep "\n" builtins.readFile files;
+  # text files Thunar (xdg-open) should open in nvim
+  nvimMimeTypes = [
+    "text/plain"
+    "text/markdown"
+    "text/x-markdown"
+    "text/x-log"
+    "text/csv"
+    "text/x-csrc"
+    "text/x-chdr"
+    "text/x-c++src"
+    "text/x-c++hdr"
+    "text/x-java"
+    "text/x-python"
+    "text/x-script.python"
+    "text/x-shellscript"
+    "text/x-lua"
+    "text/x-go"
+    "text/rust"
+    "text/x-nix"
+    "text/x-csharp"
+    "text/x-scala"
+    "text/css"
+    "text/javascript"
+    "text/x-makefile"
+    "text/x-cmake"
+    "text/x-tex"
+    "application/json"
+    "application/x-yaml"
+    "application/toml"
+    "application/xml"
+    "application/x-shellscript"
+    "application/javascript"
+    "application/typescript"
+  ];
 in
 {
 
@@ -244,4 +278,23 @@ in
       }
     ];
   };
+
+  # The stock nvim.desktop is Terminal=true, which GLib/Thunar can only launch
+  # if it finds a terminal it knows; shadow it (same ID) with one that opens
+  # nvim in kitty directly, and make it the default for text files.
+  xdg.desktopEntries.nvim = {
+    name = "Neovim";
+    genericName = "Text Editor";
+    comment = "Edit text files";
+    icon = "nvim";
+    exec = "kitty nvim %F";
+    terminal = false;
+    categories = [
+      "Utility"
+      "TextEditor"
+    ];
+    mimeType = nvimMimeTypes;
+  };
+
+  xdg.mimeApps.defaultApplications = pkgs.lib.genAttrs nvimMimeTypes (_: "nvim.desktop");
 }
