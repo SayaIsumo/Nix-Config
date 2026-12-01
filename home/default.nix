@@ -14,6 +14,7 @@
     ./hyprland
     ./fastfetch
     ./zen-browser
+    ./mousepad
   ];
 
   home.username = "saya";
