@@ -20,11 +20,30 @@
           "nix-command"
           "flakes"
         ];
-        auto-optimise-store = true;
         trusted-users = nix-users;
         allowed-users = nix-users;
+        # keep build deps of GC-rooted derivations (direnv devShells) so a GC
+        # doesn't force them to be re-fetched/rebuilt
+        keep-outputs = true;
+        keep-derivations = true;
       };
+      # dedupe the store on a timer instead of during every build
+      optimise.automatic = true;
+      # flake-only system: no root channel (nix-path/registry set in flake.nix)
+      channel.enable = false;
     };
+
+  # nh: nicer rebuilds + generation-aware GC (also clears stale gcroots such
+  # as old .direnv roots). Replaces nix.gc, don't enable both.
+  programs.nh = {
+    enable = true;
+    flake = "/home/saya/Projects/Nix-Config";
+    clean = {
+      enable = true;
+      dates = "weekly";
+      extraArgs = "--keep 5 --keep-since 7d";
+    };
+  };
 
   # environment variables
   environment.sessionVariables = {
