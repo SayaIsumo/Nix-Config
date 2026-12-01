@@ -12,4 +12,7 @@
   programs.steam.package = pkgs.steam.override {
     extraEnv.DRI_PRIME = "pci-0000_03_00_0";
   };
+
+  # GPG commit-signing key on this machine
+  home-manager.users.saya.programs.git.signing.key = "799340FC3855150308B8D8F601E61C9FEC92424D";
 }

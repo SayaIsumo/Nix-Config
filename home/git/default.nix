@@ -8,7 +8,7 @@
     };
     signing = {
       format = "openpgp";
-      key = "799340FC3855150308B8D8F601E61C9FEC92424D";
+      # key is per-host (GPG keys live on each machine): see hosts/<host>/default.nix
       signByDefault = true;
     };
   };
