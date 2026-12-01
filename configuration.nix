@@ -22,10 +22,6 @@
         ];
         trusted-users = nix-users;
         allowed-users = nix-users;
-        # keep build deps of GC-rooted derivations (direnv devShells) so a GC
-        # doesn't force them to be re-fetched/rebuilt
-        keep-outputs = true;
-        keep-derivations = true;
       };
       # dedupe the store on a timer instead of during every build
       optimise.automatic = true;
