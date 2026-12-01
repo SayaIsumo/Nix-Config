@@ -2,9 +2,43 @@
 
 # Mousepad: a plain GUI text editor (GTK3, Xfce, same family as Thunar).
 # The window picks up the catppuccin-gtk theme; the text area uses the
-# Catppuccin Mocha GtkSourceView scheme. nvim stays the default for text
-# MIME types (home/neovim); Mousepad is under "Open With" in Thunar.
+# Catppuccin Mocha GtkSourceView scheme. Mousepad is the default app for
+# text MIME types, so Thunar (and xdg-open) opens text files in it.
 let
+  # text files Thunar (xdg-open) should open in Mousepad
+  textMimeTypes = [
+    "text/plain"
+    "text/markdown"
+    "text/x-markdown"
+    "text/x-log"
+    "text/csv"
+    "text/x-csrc"
+    "text/x-chdr"
+    "text/x-c++src"
+    "text/x-c++hdr"
+    "text/x-java"
+    "text/x-python"
+    "text/x-script.python"
+    "text/x-shellscript"
+    "text/x-lua"
+    "text/x-go"
+    "text/rust"
+    "text/x-nix"
+    "text/x-csharp"
+    "text/x-scala"
+    "text/css"
+    "text/javascript"
+    "text/x-makefile"
+    "text/x-cmake"
+    "text/x-tex"
+    "application/json"
+    "application/x-yaml"
+    "application/toml"
+    "application/xml"
+    "application/x-shellscript"
+    "application/javascript"
+    "application/typescript"
+  ];
   catppuccin-gtksourceview = pkgs.fetchFromGitHub {
     owner = "catppuccin";
     repo = "gedit";
@@ -14,6 +48,8 @@ let
 in
 {
   home.packages = [ pkgs.mousepad ];
+
+  xdg.mimeApps.defaultApplications = lib.genAttrs textMimeTypes (_: "org.xfce.mousepad.desktop");
 
   # Mousepad 0.7 uses GtkSourceView 4
   xdg.dataFile."gtksourceview-4/styles/catppuccin-mocha.xml".source =
