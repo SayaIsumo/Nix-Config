@@ -2,6 +2,13 @@
 
 local keymap = vim.keymap
 
+-- Neovim 0.11+ disables inline diagnostics by default; turn them back on
+vim.diagnostic.config({
+	virtual_text = true,
+	severity_sort = true,
+	float = { border = "rounded", source = true },
+})
+
 vim.api.nvim_create_autocmd("LspAttach", {
 	group = vim.api.nvim_create_augroup("UserLspKeymaps", {}),
 	callback = function(args)
