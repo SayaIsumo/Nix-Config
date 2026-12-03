@@ -126,7 +126,7 @@ in
         config = ''
           	        require("lualine").setup {
           	          options = {
-          	            theme = "catppuccin",
+          	            theme = "catppuccin-nvim",
           	          },
                         extensions = {
                             'nvim-tree',
