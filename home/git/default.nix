@@ -3,7 +3,7 @@
   programs.git = {
     enable = true;
     settings.user = {
-        email = "domenic2610@gmail.com";
+        email = "82090488+SayaIsumo@users.noreply.github.com";
         name = "Saya Isumo";
     };
     signing = {
