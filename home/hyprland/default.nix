@@ -3,7 +3,6 @@
   imports = [ ./laptop.nix ];
 
   home.packages = with pkgs; [
-    wlogout
     satty # screenshot annotation (SUPER+ALT+P)
     hyprshot # screenshots (SUPER+P, SUPER+SHIFT+P, SUPER+CTRL+P)
     xdg-utils
@@ -30,6 +29,9 @@
 
   # polkit authentication agent (GNOME Shell used to provide one)
   services.hyprpolkitagent.enable = true;
+
+  # power menu; style.css comes from catppuccin.wlogout (home/default.nix)
+  programs.wlogout.enable = true;
 
   # idle: monitor off after 10 min, lock after 15, lock before suspend. Also makes
   # `loginctl lock-session` (wlogout's Lock button) run hyprlock.
@@ -416,73 +418,9 @@
     '';
   };
 
-  programs.lf.enable = true;
-
-  programs.zathura = {
-    enable = true;
-    extraConfig = ''
-      set default-fg                "#CDD6F4"
-      set default-bg 			          "#1E1E2E"
-
-      set completion-bg		          "#313244"
-      set completion-fg		          "#CDD6F4"
-      set completion-highlight-bg	  "#575268"
-      set completion-highlight-fg	  "#CDD6F4"
-      set completion-group-bg		    "#313244"
-      set completion-group-fg		    "#89B4FA"
-
-      set statusbar-fg		          "#CDD6F4"
-      set statusbar-bg		          "#313244"
-
-      set notification-bg		        "#313244"
-      set notification-fg		        "#CDD6F4"
-      set notification-error-bg	    "#313244"
-      set notification-error-fg	    "#F38BA8"
-      set notification-warning-bg	  "#313244"
-      set notification-warning-fg	  "#FAE3B0"
-
-      set inputbar-fg			          "#CDD6F4"
-      set inputbar-bg 		          "#313244"
-
-      set recolor-lightcolor		    "#1E1E2E"
-      set recolor-darkcolor		      "#CDD6F4"
-
-      set index-fg			            "#CDD6F4"
-      set index-bg			            "#1E1E2E"
-      set index-active-fg		        "#CDD6F4"
-      set index-active-bg		        "#313244"
-
-      set render-loading-bg		      "#1E1E2E"
-      set render-loading-fg		      "#CDD6F4"
-
-      set highlight-color		        "#575268"
-      set highlight-fg              "#F5C2E7"
-      set highlight-active-color	  "#F5C2E7"
-    '';
-  };
-
-  services.dunst = {
-    enable = true;
-    settings = {
-      global = {
-        frame_color = "#89B4FA";
-        separator_color = "frame";
-      };
-      urgency_low = {
-        background = "#1E1E2E";
-        foreground = "#CDD6F4";
-      };
-      urgency_normal = {
-        background = "#1E1E2E";
-        foreground = "#CDD6F4";
-      };
-      urgency_critical = {
-        background = "#1E1E2E";
-        foreground = "#CDD6F4";
-        frame_color = "#FAB387";
-      };
-    };
-  };
+  # colors for zathura and dunst come from catppuccin/nix (home/default.nix)
+  programs.zathura.enable = true;
+  services.dunst.enable = true;
 
   # Catppuccin palette for Qt apps (KeePassXC, hyprpolkitagent's prompt).
   # The gtk3 platform theme only gave them a plain dark grey; qt5ct/qt6ct

@@ -1,0 +1,26 @@
+---
+whiskers:
+  version: "^2.5.0"
+---
+{#- lf file colors (~/.config/lf/colors), rendered by catppuccin-whiskers at build time.
+    Values are SGR codes; 38;2;R;G;B is a 24-bit foreground. -#}
+{%- set fg = "38;2;" -%}
+# Catppuccin {{ flavor.name }}, generated from home/lf/colors.tera
+fi {{ fg }}{{ text.rgb.r }};{{ text.rgb.g }};{{ text.rgb.b }}
+di 1;{{ fg }}{{ blue.rgb.r }};{{ blue.rgb.g }};{{ blue.rgb.b }}
+ln {{ fg }}{{ sky.rgb.r }};{{ sky.rgb.g }};{{ sky.rgb.b }}
+or {{ fg }}{{ red.rgb.r }};{{ red.rgb.g }};{{ red.rgb.b }}
+ex 1;{{ fg }}{{ green.rgb.r }};{{ green.rgb.g }};{{ green.rgb.b }}
+pi {{ fg }}{{ yellow.rgb.r }};{{ yellow.rgb.g }};{{ yellow.rgb.b }}
+so {{ fg }}{{ pink.rgb.r }};{{ pink.rgb.g }};{{ pink.rgb.b }}
+bd {{ fg }}{{ peach.rgb.r }};{{ peach.rgb.g }};{{ peach.rgb.b }}
+cd {{ fg }}{{ peach.rgb.r }};{{ peach.rgb.g }};{{ peach.rgb.b }}
+{%- for ext in ["zip", "tar", "gz", "xz", "zst", "bz2", "7z", "rar"] %}
+*.{{ ext }} {{ fg }}{{ maroon.rgb.r }};{{ maroon.rgb.g }};{{ maroon.rgb.b }}
+{%- endfor %}
+{%- for ext in ["png", "jpg", "jpeg", "gif", "webp", "svg", "mp4", "mkv", "webm", "mp3", "flac", "ogg"] %}
+*.{{ ext }} {{ fg }}{{ mauve.rgb.r }};{{ mauve.rgb.g }};{{ mauve.rgb.b }}
+{%- endfor %}
+{%- for ext in ["pdf", "md", "txt", "odt", "docx"] %}
+*.{{ ext }} {{ fg }}{{ lavender.rgb.r }};{{ lavender.rgb.g }};{{ lavender.rgb.b }}
+{%- endfor %}

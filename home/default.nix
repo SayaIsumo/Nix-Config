@@ -15,21 +15,19 @@
     ./fastfetch
     ./zen-browser
     ./mousepad
+    ./lf
   ];
 
   home.username = "saya";
   home.homeDirectory = "/home/saya";
   home.packages = with pkgs; [
     claude-code
-    mangohud
-    lazygit
     curl
     wget
     sshfs
     nil
     nixfmt
     ripgrep
-    bat
     whatsie
     protonplus
     # 5.1 hands mpv the video-only HLS variant, so hianime streams with
@@ -44,8 +42,6 @@
         hash = "sha256-NfC6dUwleAu0VX314EetbsxmjOFjWF9823zbwOcyw5s=";
       };
     }))
-    btop
-    mpv
     libreoffice
     zip
     rar
@@ -93,14 +89,30 @@
     };
   xdg.configFile."mimeapps.list".force = true;
 
-  # Only Vesktop is themed through catppuccin/nix; the rest is set up by hand.
+  # Apps listed here are themed through catppuccin/nix; the rest is set up by
+  # hand (lf via the whiskers template in home/lf).
   catppuccin = {
     enable = true;
     autoEnable = false;
     flavor = "mocha";
     accent = "lavender";
     vesktop.enable = true;
+    btop.enable = true;
+    bat.enable = true;
+    lazygit.enable = true;
+    mpv.enable = true;
+    mangohud.enable = true;
+    wlogout.enable = true;
+    zathura.enable = true;
+    dunst.enable = true;
   };
+
+  # Installed through their programs.* modules so catppuccin can write their config
+  programs.btop.enable = true;
+  programs.bat.enable = true;
+  programs.lazygit.enable = true;
+  programs.mpv.enable = true;
+  programs.mangohud.enable = true;
 
   # mutableSettings merges the theme into settings.json, which stays writable
   # for Vencord. Close Vesktop before rebuilding when this changes.
