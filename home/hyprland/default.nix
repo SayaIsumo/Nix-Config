@@ -420,6 +420,7 @@
 
   # colors for zathura and dunst come from catppuccin/nix (home/default.nix)
   programs.zathura.enable = true;
+  xdg.mimeApps.defaultApplications."application/pdf" = "org.pwmt.zathura.desktop";
   services.dunst.enable = true;
 
   # Catppuccin palette for Qt apps (KeePassXC, hyprpolkitagent's prompt).
