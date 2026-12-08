@@ -52,6 +52,21 @@
     rawtherapee
     wowup-cf
     faugus-launcher
+    # nixpkgs is stuck on 3.0.0; 3.1.2 update is in NixOS/nixpkgs#581857.
+    # Drop this override once nixpkgs ships >= 3.1.2. 3.1 moved to Qt6 and
+    # newer protobuf, so the inputs are swapped too (same as the PR).
+    ((cockatrice.override {
+      qt5 = qt6;
+      protobuf_21 = protobuf;
+    }).overrideAttrs (old: rec {
+      version = "2026-10-25-Release-3.1.2";
+      src = fetchFromGitHub {
+        owner = "Cockatrice";
+        repo = "Cockatrice";
+        rev = version;
+        hash = "sha256-yyvdg1PFdNnSGqXW37AebjA6sH3XadCBQI6AvdFwCPQ=";
+      };
+    }))
   ];
 
   home.file = {
