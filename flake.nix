@@ -51,6 +51,9 @@
                 {
                   home-manager.useGlobalPkgs = true;
                   home-manager.useUserPackages = true;
+                  # Rename files HM would clobber (e.g. btop.conf written by the app itself)
+                  # to <name>.hm-bak instead of failing activation and leaving ~ stale.
+                  home-manager.backupFileExtension = "hm-bak";
                   home-manager.extraSpecialArgs = { inherit claude-desktop; };
                   home-manager.sharedModules = [
                     catppuccin.homeModules.catppuccin
