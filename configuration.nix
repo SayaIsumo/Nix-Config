@@ -240,6 +240,13 @@
       "input"
     ];
     packages = with pkgs; [
+      (heroic.override {
+        extraPkgs =
+          pkgs': with pkgs'; [
+            gamescope
+            gamemode
+          ];
+      })
 
     ];
   };
@@ -266,6 +273,7 @@
 
   # Gamemode
   programs.gamemode.enable = true;
+  programs.gamescope.enable = true;
 
   # Evolution mail client
   programs.evolution.enable = true;
