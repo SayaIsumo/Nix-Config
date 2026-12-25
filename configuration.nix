@@ -238,6 +238,7 @@
       "audio"
       "uinput"
       "input"
+      "gamemode" # polkit rule only lets this group set governor / split_lock
     ];
     packages = with pkgs; [
       (heroic.override {
