@@ -100,6 +100,16 @@
   security.pam.services.hyprlock = { };
   programs.seahorse.enable = true;
 
+  # gnustep-base fails to configure on current nixpkgs (clang rejects
+  # -fconstant-string-class), which breaks unar and so xarchiver. Build
+  # xarchiver without unar (p7zip covers the common formats); drop this
+  # once gnustep-base builds again.
+  nixpkgs.overlays = [
+    (final: prev: {
+      xarchiver = prev.xarchiver.override { unar = final.p7zip; };
+    })
+  ];
+
   # File manager with archive/removable-media plugins; gvfs for trash, mounts
   # and network shares, tumbler for thumbnails, udisks2 for mounting drives
   programs.thunar = {
